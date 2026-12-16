@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flower ID Quiz · petal &amp; stem</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <p class="brand"><span aria-hidden="true">✿</span> petal <em>&amp;</em> stem</p>
+        <p class="tagline">A little flower know-how</p>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">Flower ID · Practice round</p>
+            <h1>A bloom in <em>the spotlight.</em></h1>
+          </div>
+
+          <!-- Progress and score: updated by script.js after every answer -->
+          <div class="status" aria-live="polite">
+            <div class="status-item">
+              <span class="status-label">Question</span>
+              <span class="status-value"><span id="question-number">01</span> <span class="muted">/ 08</span></span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Score</span>
+              <span class="status-value" id="score">0 / 8</span>
+            </div>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- The quiz card: one flower at a time -->
+        <section class="quiz-card" id="quiz-card">
+          <figure class="photo">
+            <img id="flower-photo" src="" alt="" />
+            <figcaption class="credit" id="photo-credit">Loading photo…</figcaption>
+          </figure>
+
+          <div class="question-side">
+            <div class="question-body">
+              <p class="section-label"><span aria-hidden="true">✳</span> Flower Description</p>
+              <p class="clue" id="clue"></p>
+
+              <p class="prompt">What flower is this?</p>
+              <div class="answer-list" id="answer-list"></div>
+
+              <!-- Feedback appears after the player picks an answer -->
+              <div class="feedback" id="feedback" hidden>
+                <p class="feedback-result" id="feedback-result"></p>
+                <p class="feedback-fact" id="feedback-fact"></p>
+                <button class="next-button" id="next-button" type="button">Next flower →</button>
+              </div>
+            </div>
+
+            <p class="card-footer"><span aria-hidden="true">✿</span> Take a guess. Learn something new.</p>
+          </div>
+        </section>
+
+        <!-- The results card: shown after question 8 -->
+        <section class="results-card" id="results-card" hidden>
+          <p class="eyebrow">Round complete</p>
+          <h2 id="results-score">0 / 8</h2>
+          <p class="results-message" id="results-message"></p>
+          <button class="replay-button" id="replay-button" type="button">Play another round <span aria-hidden="true">↻</span></button>
+        </section>
+      </main>
+
+      <footer class="site-footer">Grow your curiosity · One flower at a time</footer>
+    </div>
+  </body>
+</html>

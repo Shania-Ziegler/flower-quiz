@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+/* Colors used across the page. Change these to restyle the whole app. */
+:root {
+  --canvas: #f4f1ea;      /* page background */
+  --card: #fffdf8;        /* card background */
+  --ink: #26332b;         /* main text */
+  --muted: #7d8a7f;       /* small labels */
+  --green: #3f6b4f;       /* headings and accents */
+  --line: #e6e1d6;        /* borders */
+  --gold: #c08a2e;        /* section label */
+  --right: #2f7d4f;       /* correct answer */
+  --right-bg: #e8f4ec;
+  --wrong: #b3473c;       /* wrong answer */
+  --wrong-bg: #f8e9e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--green);
+}
+.brand em { color: var(--muted); }
+.tagline { margin: 0; font-size: 12px; color: var(--muted); }
+
+/* ---------- Title + status ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: end;
+  margin: 32px 0 20px;
+}
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.1;
+}
+h1 em { display: block; color: var(--green); }
+
+.status {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 24px;
+  min-width: 190px;
+}
+.status-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.status-value { font-size: 18px; font-weight: 700; color: var(--green); }
+.muted { color: var(--muted); font-weight: 500; }
+.progress-track {
+  grid-column: 1 / -1;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--green);
+  transition: width 0.3s ease;
+}
+
+/* ---------- Quiz card ---------- */
+.quiz-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(38, 51, 43, 0.08);
+}
+.quiz-card[hidden], .results-card[hidden], .feedback[hidden] { display: none; }
+
+.photo {
+  position: relative;
+  margin: 0;
+  min-height: 380px;
+  background: #e3ded2;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.credit {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 253, 248, 0.9);
+  font-size: 11px;
+  color: var(--ink);
+}
+.credit a { color: var(--ink); }
+
+.question-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.question-body { padding: 24px; }
+.section-label {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.clue {
+  margin: 0 0 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+.prompt { margin: 0 0 10px; font-weight: 700; }
+
+.answer-list { display: grid; gap: 8px; }
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.answer:hover:not(:disabled) { border-color: var(--green); }
+.answer:disabled { cursor: default; }
+.answer-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.answer.correct { border-color: var(--right); background: var(--right-bg); }
+.answer.incorrect { border-color: var(--wrong); background: var(--wrong-bg); }
+
+.feedback {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f7f3ea;
+}
+.feedback-result { margin: 0 0 6px; font-weight: 700; }
+.feedback-result.is-right { color: var(--right); }
+.feedback-result.is-wrong { color: var(--wrong); }
+.feedback-fact { margin: 0 0 12px; font-size: 15px; }
+
+.next-button, .replay-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 99px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.next-button:hover, .replay-button:hover { background: #2f5640; }
+
+.card-footer {
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Results ---------- */
+.results-card {
+  padding: 48px 24px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(38, 51, 43, 0.08);
+}
+.results-card h2 {
+  margin: 0 0 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  color: var(--green);
+}
+.results-message { margin: 0 0 24px; font-size: 18px; }
+
+.site-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Phones and narrow screens ---------- */
+@media (max-width: 720px) {
+  .page { padding: 16px 16px 32px; }
+  .tagline { display: none; }
+  .intro { grid-template-columns: 1fr; margin-top: 20px; }
+  .quiz-card { grid-template-columns: 1fr; }   /* photo stacks above the question */
+  .photo { min-height: 260px; height: 260px; }
+}
