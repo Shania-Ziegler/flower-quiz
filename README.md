@@ -12,17 +12,8 @@ Built with plain HTML, CSS and JavaScript for CS 191.
 
 ## Run it 
 
-Use 
+[Play Flower ID](https://shania-ziegler.github.io/flower-quiz/)
 
-[Play Flower ID](https://github.io)
-
-or download use
-
-```
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000. The photos need an internet connection.
 
 ## Photo credits
 
