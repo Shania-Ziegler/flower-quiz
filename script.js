@@ -155,6 +155,7 @@ const resultsCard = document.querySelector('#results-card');
 const resultsScore = document.querySelector('#results-score');
 const resultsMessage = document.querySelector('#results-message');
 const replayButton = document.querySelector('#replay-button');
+const reviewList = document.querySelector('#review-list');
 const settingsButton = document.querySelector('#settings-button');
 const settingsMenu = document.querySelector('#settings-menu');
 const darkModeToggle = document.querySelector('#dark-mode-toggle');
@@ -169,6 +170,7 @@ let answered = false;    // has the player answered this question yet?
 let choices = [];        // the 4 names on the answer buttons, in order
 let chosenName = '';     // the answer the player picked
 let finished = false;    // is the final score showing?
+let answers = [];        // every name the player picked this round, in order
 let photoCredits = {};   // photographer and license for each photo file
 
 // Helpers 
@@ -183,9 +185,9 @@ function shuffle(list) {
   return copy;
 }
 
-// The address of a photo, sized for the quiz card.
-function photoUrl(file) {
-  return 'https://en.wikipedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=900';
+// The address of a photo. It's sized for the quiz card unless you ask for another width.
+function photoUrl(file, width = 900) {
+  return 'https://en.wikipedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=' + width;
 }
 
 //wiki page info
@@ -305,6 +307,7 @@ function submitAnswer(name) {
   if (answered) return;   // only one answer per question
   answered = true;
   chosenName = name;
+  answers.push(name);
   if (chosenName === round[questionIndex].name) score++;
 
   showFeedback();
@@ -355,12 +358,50 @@ function showResults() {
   else if (score >= 6) resultsMessage.textContent = 'Great job! You\'re in full bloom.';
   else if (score >= 3) resultsMessage.textContent = 'Nice work! You\'re growing your flower know-how.';
   else resultsMessage.textContent = 'Every expert starts as a seed. Try another round!';
+
+  renderReview();
+}
+
+// Build the right vs. wrong list: one row for each flower in the round.
+function renderReview() {
+  reviewList.innerHTML = '';
+  round.forEach((flower, i) => {
+    const picked = answers[i];   // answer 0 goes with flower 0, and so on
+    const isCorrect = picked === flower.name;
+
+    const item = document.createElement('li');
+    item.className = 'review-item ' + (isCorrect ? 'correct' : 'incorrect');
+
+    const image = document.createElement('img');
+    image.src = photoUrl(flower.file, 250);
+    image.alt = flower.name;
+
+    const result = document.createElement('p');
+    result.className = 'review-result';
+    result.textContent = isCorrect ? '✓ Right' : '✗ Wrong';
+
+    const detail = document.createElement('p');
+    detail.textContent = isCorrect
+      ? 'You picked: ' + picked
+      : 'You picked: ' + picked + '. It was ' + withArticle(flower.name) + '.';
+
+    const text = document.createElement('div');
+    text.append(result, detail);
+    item.append(image, text);
+    reviewList.append(item);
+  });
+}
+
+// "an Orchid" but "a Rose": use "an" when the name starts with a vowel.
+function withArticle(name) {
+  return (/^[AEIOU]/.test(name) ? 'an ' : 'a ') + name;
 }
 
 function startNewRound() {
   round = drawRound();
   questionIndex = 0;
   score = 0;
+  answers = [];
   finished = false;
   resultsCard.hidden = true;
   quizCard.hidden = false;
@@ -380,7 +421,7 @@ function startOver() {
 function saveGame() {
   const game = {
     flowerNames: round.map((flower) => flower.name),
-    questionIndex, score, answered, choices, chosenName, finished,
+    questionIndex, score, answered, choices, chosenName, finished, answers,
   };
   try { sessionStorage.setItem('flowerQuizGame', JSON.stringify(game)); } catch { /* storage unavailable */ }
 }
@@ -389,7 +430,7 @@ function saveGame() {
 function loadGame() {
   let game = null;
   try { game = JSON.parse(sessionStorage.getItem('flowerQuizGame')); } catch { /* storage unavailable */ }
-  if (!game) return false;
+  if (!game || !game.answers) return false;
 
   // Turn the saved names back into full flowers from the collection.
   round = game.flowerNames.map((name) => flowers.find((flower) => flower.name === name));
@@ -399,6 +440,7 @@ function loadGame() {
   choices = game.choices;
   chosenName = game.chosenName;
   finished = game.finished;
+  answers = game.answers;
 
   renderQuestion();
   if (answered) showFeedback();

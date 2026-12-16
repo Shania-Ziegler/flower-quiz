@@ -314,6 +314,40 @@ h1 em { display: block; color: var(--green); }
 }
 .results-message { margin: 0 0 24px; font-size: 18px; }
 
+/* Right vs. wrong list */
+.review-title { margin: 32px 0 12px; font-size: 18px; }
+.review-list {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.review-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.review-item.correct { border-color: var(--right); background: var(--right-bg); }
+.review-item.incorrect { border-color: var(--wrong); background: var(--wrong-bg); }
+.review-item img {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--photo-bg);
+}
+.review-item p { margin: 0; }
+.review-result { font-weight: 700; }
+.review-item.correct .review-result { color: var(--right); }
+.review-item.incorrect .review-result { color: var(--wrong); }
+
 .site-footer {
   margin-top: 32px;
   text-align: center;
