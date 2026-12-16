@@ -13,6 +13,29 @@
   --right-bg: #e8f4ec;
   --wrong: #b3473c;       /* wrong answer */
   --wrong-bg: #f8e9e6;
+  --answer-bg: #ffffff;   /* answer buttons */
+  --feedback-bg: #f7f3ea; /* feedback box */
+  --photo-bg: #e3ded2;    /* behind the photo while it loads */
+  --button: #3f6b4f;      /* Next and Play again buttons */
+}
+
+/* Dark mode: same color names, new values. script.js adds the "dark" class to <html>. */
+:root.dark {
+  color-scheme: dark;
+  --canvas: #161d19;
+  --card: #1f2823;
+  --ink: #eef0e8;
+  --muted: #9dab9f;
+  --green: #93c7a4;
+  --line: #37443c;
+  --gold: #dcae5c;
+  --right: #7fd0a0;
+  --right-bg: #213d2d;
+  --wrong: #f09a8e;
+  --wrong-bg: #452925;
+  --answer-bg: #27322b;
+  --feedback-bg: #29342d;
+  --photo-bg: #2c3730;
 }
 
 * { box-sizing: border-box; }
@@ -46,7 +69,34 @@ body {
   color: var(--green);
 }
 .brand em { color: var(--muted); }
-.tagline { margin: 0; font-size: 12px; color: var(--muted); }
+
+/* ---------- Settings ---------- */
+.settings { position: relative; }
+.settings-button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--green);
+  cursor: pointer;
+}
+.settings-button:hover { background: var(--line); }
+.settings-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 1;             /* sit on top of the page below */
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  white-space: nowrap;
+}
+.settings-menu label { cursor: pointer; }
+.settings-menu input { accent-color: var(--green); }
 
 /* ---------- Title + status ---------- */
 .intro {
@@ -120,7 +170,7 @@ h1 em { display: block; color: var(--green); }
   position: relative;
   margin: 0;
   min-height: 380px;
-  background: #e3ded2;
+  background: var(--photo-bg);
 }
 .photo img {
   width: 100%;
@@ -135,7 +185,7 @@ h1 em { display: block; color: var(--green); }
   max-width: calc(100% - 24px);
   padding: 4px 8px;
   border-radius: 6px;
-  background: rgba(255, 253, 248, 0.9);
+  background: var(--card);
   font-size: 11px;
   color: var(--ink);
 }
@@ -172,7 +222,7 @@ h1 em { display: block; color: var(--green); }
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--answer-bg);
   font: inherit;
   font-size: 16px;
   text-align: left;
@@ -200,7 +250,7 @@ h1 em { display: block; color: var(--green); }
   margin-top: 16px;
   padding: 14px;
   border-radius: 10px;
-  background: #f7f3ea;
+  background: var(--feedback-bg);
 }
 .feedback-result { margin: 0 0 6px; font-weight: 700; }
 .feedback-result.is-right { color: var(--right); }
@@ -211,7 +261,7 @@ h1 em { display: block; color: var(--green); }
   padding: 10px 18px;
   border: none;
   border-radius: 99px;
-  background: var(--green);
+  background: var(--button);
   color: #fff;
   font: inherit;
   font-weight: 700;
@@ -256,7 +306,6 @@ h1 em { display: block; color: var(--green); }
 /* ---------- Phones and narrow screens ---------- */
 @media (max-width: 720px) {
   .page { padding: 16px 16px 32px; }
-  .tagline { display: none; }
   .intro { grid-template-columns: 1fr; margin-top: 20px; }
   .quiz-card { grid-template-columns: 1fr; }   /* photo stacks above the question */
   .photo { min-height: 260px; height: 260px; }

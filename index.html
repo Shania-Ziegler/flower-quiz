@@ -11,13 +11,20 @@
     <div class="page">
       <header class="site-header">
         <p class="brand"><span aria-hidden="true">✿</span> petal <em>&amp;</em> stem</p>
-        <p class="tagline">A little flower know-how</p>
+
+        <!-- Settings: the gear opens and closes the menu -->
+        <div class="settings">
+          <button class="settings-button" id="settings-button" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings-menu">⚙&#xFE0E;</button>
+          <div class="settings-menu" id="settings-menu" hidden>
+            <label><input type="checkbox" id="dark-mode-toggle" /> Dark mode</label>
+          </div>
+        </div>
       </header>
 
       <main>
         <section class="intro">
           <div>
-            <p class="eyebrow">Flower ID · Practice round</p>
+            <p class="eyebrow">Flower ID</p>
             <h1>A bloom in <em>the spotlight.</em></h1>
           </div>
 

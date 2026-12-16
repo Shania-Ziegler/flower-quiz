@@ -155,6 +155,9 @@ const resultsCard = document.querySelector('#results-card');
 const resultsScore = document.querySelector('#results-score');
 const resultsMessage = document.querySelector('#results-message');
 const replayButton = document.querySelector('#replay-button');
+const settingsButton = document.querySelector('#settings-button');
+const settingsMenu = document.querySelector('#settings-menu');
+const darkModeToggle = document.querySelector('#dark-mode-toggle');
 
 // ===== Quiz state: what changes as you play =====
 let round = [];          // the 8 flowers in this round
@@ -378,13 +381,42 @@ function plainText(html) {
   return div.textContent.trim().replace(/\s+/g, ' ').slice(0, 60);
 }
 
+// ===== Settings menu and dark mode =====
+
+// Open the menu if it's closed, or close it if it's open.
+function toggleSettings() {
+  settingsMenu.hidden = !settingsMenu.hidden;
+  settingsButton.setAttribute('aria-expanded', !settingsMenu.hidden);
+}
+
+// Add or remove the "dark" class on <html>. The CSS does the color change.
+function setDarkMode(isDark) {
+  document.documentElement.classList.toggle('dark', isDark);
+  darkModeToggle.checked = isDark;
+}
+
+// When the checkbox changes, switch the colors and remember the choice.
+// localStorage keeps it even after the browser is closed.
+function changeDarkMode() {
+  setDarkMode(darkModeToggle.checked);
+  try { localStorage.setItem('flowerQuizDarkMode', darkModeToggle.checked); } catch { /* storage unavailable */ }
+}
+
+// Use the saved choice when the page opens. localStorage only stores text, so compare to 'true'.
+function loadDarkMode() {
+  try { setDarkMode(localStorage.getItem('flowerQuizDarkMode') === 'true'); } catch { /* storage unavailable */ }
+}
+
 // ===== Start =====
 // Match each flower's file name to the format Wikimedia uses (spaces → underscores).
 flowers.forEach((flower) => { flower.file = flower.file.replace(/ /g, '_'); });
 
 nextButton.addEventListener('click', goToNext);
 replayButton.addEventListener('click', startNewRound);
+settingsButton.addEventListener('click', toggleSettings);
+darkModeToggle.addEventListener('change', changeDarkMode);
 photo.addEventListener('error', () => { photoCredit.textContent = 'Photo could not load. Check your internet connection.'; });
 
+loadDarkMode();
 startNewRound();
 loadPhotoCredits();
