@@ -1,4 +1,4 @@
-# Flower ID Quiz 🌸
+# Flower ID 🌸
 
 A browser quiz for learning flower names. Each round shows 8 random flowers from a collection of 43, with a real photo from Wikimedia Commons, a description and four answer choices. After each answer you see whether you were right and a fun fact. Your final score appears at the end of the round.
 
@@ -12,7 +12,9 @@ Built with plain HTML, CSS and JavaScript for CS 191.
 
 ## Run it 
 
-Use shania-ziegler.github.io/flower-quiz
+Use 
+
+[Play Flower ID](https://github.io)
 
 or download use
 
