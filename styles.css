@@ -95,7 +95,7 @@ body {
   background: var(--card);
   white-space: nowrap;
 }
-.settings-menu label { cursor: pointer; }
+.settings-menu label { display: block; padding: 4px 0; cursor: pointer; }
 .settings-menu input { accent-color: var(--green); }
 
 /* ---------- Title + status ---------- */
@@ -276,6 +276,14 @@ h1 em { display: block; color: var(--green); }
   font-size: 12px;
   color: var(--muted);
 }
+
+/* Hard mode: script.js adds the "hard" class to the quiz card. No photo, one column. */
+.quiz-card.hard {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.quiz-card.hard .photo { display: none; }
 
 /* ---------- Results ---------- */
 .results-card {

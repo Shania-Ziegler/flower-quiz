@@ -158,6 +158,7 @@ const replayButton = document.querySelector('#replay-button');
 const settingsButton = document.querySelector('#settings-button');
 const settingsMenu = document.querySelector('#settings-menu');
 const darkModeToggle = document.querySelector('#dark-mode-toggle');
+const hardModeToggle = document.querySelector('#hard-mode-toggle');
 
 // ===== Quiz state: what changes as you play =====
 let round = [];          // the 8 flowers in this round
@@ -381,7 +382,7 @@ function plainText(html) {
   return div.textContent.trim().replace(/\s+/g, ' ').slice(0, 60);
 }
 
-// ===== Settings menu and dark mode =====
+// ===== Settings menu, dark mode and hard mode =====
 
 // Open the menu if it's closed, or close it if it's open.
 function toggleSettings() {
@@ -407,6 +408,23 @@ function loadDarkMode() {
   try { setDarkMode(localStorage.getItem('flowerQuizDarkMode') === 'true'); } catch { /* storage unavailable */ }
 }
 
+// Hard mode: add or remove the "hard" class on the quiz card. The CSS hides the photo.
+function setHardMode(isHard) {
+  quizCard.classList.toggle('hard', isHard);
+  hardModeToggle.checked = isHard;
+}
+
+// When the checkbox changes, hide or show the photo and remember the choice.
+function changeHardMode() {
+  setHardMode(hardModeToggle.checked);
+  try { localStorage.setItem('flowerQuizHardMode', hardModeToggle.checked); } catch { /* storage unavailable */ }
+}
+
+// Use the saved choice when the page opens.
+function loadHardMode() {
+  try { setHardMode(localStorage.getItem('flowerQuizHardMode') === 'true'); } catch { /* storage unavailable */ }
+}
+
 // ===== Start =====
 // Match each flower's file name to the format Wikimedia uses (spaces → underscores).
 flowers.forEach((flower) => { flower.file = flower.file.replace(/ /g, '_'); });
@@ -415,8 +433,10 @@ nextButton.addEventListener('click', goToNext);
 replayButton.addEventListener('click', startNewRound);
 settingsButton.addEventListener('click', toggleSettings);
 darkModeToggle.addEventListener('change', changeDarkMode);
+hardModeToggle.addEventListener('change', changeHardMode);
 photo.addEventListener('error', () => { photoCredit.textContent = 'Photo could not load. Check your internet connection.'; });
 
 loadDarkMode();
+loadHardMode();
 startNewRound();
 loadPhotoCredits();
