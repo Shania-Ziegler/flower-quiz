@@ -159,12 +159,16 @@ const settingsButton = document.querySelector('#settings-button');
 const settingsMenu = document.querySelector('#settings-menu');
 const darkModeToggle = document.querySelector('#dark-mode-toggle');
 const hardModeToggle = document.querySelector('#hard-mode-toggle');
+const startOverButton = document.querySelector('#start-over-button');
 
 // ===== Quiz state: what changes as you play =====
 let round = [];          // the 8 flowers in this round
 let questionIndex = 0;   // which question we're on (0 to 7)
 let score = 0;           // how many answers were correct
 let answered = false;    // has the player answered this question yet?
+let choices = [];        // the 4 names on the answer buttons, in order
+let chosenName = '';     // the answer the player picked
+let finished = false;    // is the final score showing?
 let photoCredits = {};   // photographer and license for each photo file
 
 // Helpers 
@@ -259,10 +263,18 @@ function updateStatus() {
   progressTrack.setAttribute('aria-valuenow', answeredCount);
 }
 
+// Set up a question the player hasn't seen yet, then show it and save.
+function newQuestion() {
+  answered = false;
+  chosenName = '';
+  choices = makeChoices(round[questionIndex]);
+  renderQuestion();
+  saveGame();
+}
+
 // Show the current flower: photo, description and 4 answer buttons.
 function renderQuestion() {
   const flower = round[questionIndex];
-  answered = false;
 
   photo.src = photoUrl(flower.file);
   photo.alt = 'Photo of the mystery flower';
@@ -271,7 +283,7 @@ function renderQuestion() {
 
   answerList.innerHTML = '';
   const letters = ['A', 'B', 'C', 'D'];
-  makeChoices(flower).forEach((name, i) => {
+  choices.forEach((name, i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'answer';
@@ -288,14 +300,23 @@ function renderQuestion() {
   updateStatus();
 }
 
-// Check the player's answer and show feedback.
-function submitAnswer(chosenName) {
+// Check the player's answer, update the score and save.
+function submitAnswer(name) {
   if (answered) return;   // only one answer per question
   answered = true;
+  chosenName = name;
+  if (chosenName === round[questionIndex].name) score++;
 
+  showFeedback();
+  saveGame();
+  nextButton.focus();
+}
+
+// Color the answer buttons and show the fun fact. This never changes the score,
+// so it's safe to run again after a refresh.
+function showFeedback() {
   const flower = round[questionIndex];
   const isCorrect = chosenName === flower.name;
-  if (isCorrect) score++;
 
   // Color the buttons: green for the right answer, red for a wrong pick.
   answerList.querySelectorAll('.answer').forEach((button) => {
@@ -311,16 +332,17 @@ function submitAnswer(chosenName) {
   feedbackFact.textContent = 'Fun fact: ' + flower.fact;
   feedback.hidden = false;
   updateStatus();
-  nextButton.focus();
 }
 
 // Move to the next flower, or show results after the last one.
 function goToNext() {
   if (questionIndex < ROUND_SIZE - 1) {
     questionIndex++;
-    renderQuestion();
+    newQuestion();
   } else {
+    finished = true;
     showResults();
+    saveGame();
   }
 }
 
@@ -339,9 +361,49 @@ function startNewRound() {
   round = drawRound();
   questionIndex = 0;
   score = 0;
+  finished = false;
   resultsCard.hidden = true;
   quizCard.hidden = false;
+  newQuestion();
+}
+
+// The "Start over" button: close the menu and begin a new round.
+function startOver() {
+  toggleSettings();
+  startNewRound();
+}
+
+// ===== Keeping your place after a refresh =====
+
+// Save everything needed to rebuild the screen. sessionStorage survives a refresh,
+// but it's cleared when the tab is closed.
+function saveGame() {
+  const game = {
+    flowerNames: round.map((flower) => flower.name),
+    questionIndex, score, answered, choices, chosenName, finished,
+  };
+  try { sessionStorage.setItem('flowerQuizGame', JSON.stringify(game)); } catch { /* storage unavailable */ }
+}
+
+// Put a saved game back on the screen. Returns false if there isn't one.
+function loadGame() {
+  let game = null;
+  try { game = JSON.parse(sessionStorage.getItem('flowerQuizGame')); } catch { /* storage unavailable */ }
+  if (!game) return false;
+
+  // Turn the saved names back into full flowers from the collection.
+  round = game.flowerNames.map((name) => flowers.find((flower) => flower.name === name));
+  questionIndex = game.questionIndex;
+  score = game.score;
+  answered = game.answered;
+  choices = game.choices;
+  chosenName = game.chosenName;
+  finished = game.finished;
+
   renderQuestion();
+  if (answered) showFeedback();
+  if (finished) showResults();
+  return true;
 }
 
 // ===== Photo credits =====
@@ -434,9 +496,10 @@ replayButton.addEventListener('click', startNewRound);
 settingsButton.addEventListener('click', toggleSettings);
 darkModeToggle.addEventListener('change', changeDarkMode);
 hardModeToggle.addEventListener('change', changeHardMode);
+startOverButton.addEventListener('click', startOver);
 photo.addEventListener('error', () => { photoCredit.textContent = 'Photo could not load. Check your internet connection.'; });
 
 loadDarkMode();
 loadHardMode();
-startNewRound();
+if (!loadGame()) startNewRound();   // continue a saved game, or start a new one
 loadPhotoCredits();

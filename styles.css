@@ -97,6 +97,18 @@ body {
 }
 .settings-menu label { display: block; padding: 4px 0; cursor: pointer; }
 .settings-menu input { accent-color: var(--green); }
+.start-over-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--answer-bg);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.start-over-button:hover { border-color: var(--green); }
 
 /* ---------- Title + status ---------- */
 .intro {
