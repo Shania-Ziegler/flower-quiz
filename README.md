@@ -12,6 +12,10 @@ Built with plain HTML, CSS and JavaScript for CS 191.
 
 ## Run it 
 
+Use shania-ziegler.github.io/flower-quiz
+
+or download use
+
 ```
 python3 -m http.server 8000
 ```
